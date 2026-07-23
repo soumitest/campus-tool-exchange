@@ -1,0 +1,46 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+
+export default function Navbar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login');
+  }
+
+  return (
+    <header className="flex items-center justify-between border-b border-gray-100 px-6 py-4 md:px-10">
+      <Link to="/" className="flex items-center gap-2 font-display text-lg font-extrabold">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">🔧</span>
+        <span>
+          Campus Tool Exchange
+          <span className="block text-[10px] font-semibold tracking-widest text-gray-400">HSHL</span>
+        </span>
+      </Link>
+
+      {user && (
+        <nav className="hidden items-center gap-8 text-sm font-semibold text-gray-600 md:flex">
+          <Link to="/" className="hover:text-brand-dark">Startseite</Link>
+          <Link to="/my-reservations" className="hover:text-brand-dark">Meine Reservierungen</Link>
+          <Link to="/profile" className="hover:text-brand-dark">Mein Profil</Link>
+        </nav>
+      )}
+
+      <div className="flex items-center gap-3">
+        {user ? (
+          <>
+            <span className="hidden text-sm font-semibold text-gray-500 sm:inline">{user.name}</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-brand-dark">
+              {user.name?.split(' ').map((n) => n[0]).join('').slice(0, 2)}
+            </div>
+            <button onClick={handleLogout} className="btn-outline !px-4 !py-2 text-xs">Abmelden</button>
+          </>
+        ) : (
+          <Link to="/login" className="btn-primary !px-5 !py-2 text-xs">Anmelden</Link>
+        )}
+      </div>
+    </header>
+  );
+}
