@@ -9,6 +9,10 @@ import ToolDetail from './pages/ToolDetail.jsx';
 import Reservation from './pages/Reservation.jsx';
 import Profile from './pages/Profile.jsx';
 import MyReservations from './pages/MyReservations.jsx';
+import AddTool from './pages/AddTool.jsx';
+import MyTools from './pages/MyTools.jsx';
+import Messages from './pages/Messages.jsx';
+import MessageThread from './pages/MessageThread.jsx';
 
 export default function App() {
   return (
@@ -23,6 +27,10 @@ export default function App() {
         <Route path="/reservations/:id" element={<ProtectedRoute><Reservation /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/my-reservations" element={<ProtectedRoute><MyReservations /></ProtectedRoute>} />
+        <Route path="/tools/new" element={<ProtectedRoute><AddTool /></ProtectedRoute>} />
+        <Route path="/my-tools" element={<ProtectedRoute><MyTools /></ProtectedRoute>} />
+        <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
+        <Route path="/messages/:toolId/:otherUserId" element={<ProtectedRoute><MessageThread /></ProtectedRoute>} />
       </Routes>
     </div>
   );

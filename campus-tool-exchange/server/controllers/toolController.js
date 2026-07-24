@@ -79,4 +79,34 @@ function getCategories(req, res) {
   ]);
 }
 
-module.exports = { getTools, getToolById, createTool, getCategories };
+// GET /api/tools/mine — tools owned by the logged-in user (requires auth)
+function getMyTools(req, res) {
+  const tools = db.prepare(`
+    SELECT * FROM tools WHERE owner_id = ? ORDER BY created_at DESC
+  `).all(req.user.id);
+  res.json(tools);
+}
+
+// DELETE /api/tools/:id — remove one of the logged-in user's own tools
+function deleteTool(req, res) {
+  const tool = db.prepare('SELECT * FROM tools WHERE id = ?').get(req.params.id);
+
+  if (!tool) {
+    return res.status(404).json({ message: 'Werkzeug nicht gefunden.' });
+  }
+  if (tool.owner_id !== req.user.id) {
+    return res.status(403).json({ message: 'Du kannst nur deine eigenen Werkzeuge entfernen.' });
+  }
+
+  const activeReservation = db.prepare(`
+    SELECT id FROM reservations WHERE tool_id = ? AND status IN ('pending', 'active')
+  `).get(req.params.id);
+  if (activeReservation) {
+    return res.status(400).json({ message: 'Dieses Werkzeug hat eine offene Reservierung und kann daher nicht entfernt werden.' });
+  }
+
+  db.prepare('DELETE FROM tools WHERE id = ?').run(req.params.id);
+  res.json({ message: 'Werkzeug wurde entfernt.' });
+}
+
+module.exports = { getTools, getToolById, createTool, getCategories, getMyTools, deleteTool };

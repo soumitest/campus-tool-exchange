@@ -48,7 +48,24 @@ CREATE TABLE IF NOT EXISTS reservations (
   FOREIGN KEY (requester_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
+-- Direct messages between a requester and an owner, tied to a tool.
+CREATE TABLE IF NOT EXISTS messages (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  tool_id         INTEGER NOT NULL,
+  sender_id       INTEGER NOT NULL,
+  receiver_id     INTEGER NOT NULL,
+  content         TEXT NOT NULL,
+  read_at         DATETIME,
+  created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (tool_id) REFERENCES tools (id) ON DELETE CASCADE,
+  FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE,
+  FOREIGN KEY (receiver_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
 CREATE INDEX IF NOT EXISTS idx_tools_owner ON tools (owner_id);
 CREATE INDEX IF NOT EXISTS idx_tools_category ON tools (category);
 CREATE INDEX IF NOT EXISTS idx_reservations_tool ON reservations (tool_id);
 CREATE INDEX IF NOT EXISTS idx_reservations_requester ON reservations (requester_id);
+CREATE INDEX IF NOT EXISTS idx_messages_tool ON messages (tool_id);
+CREATE INDEX IF NOT EXISTS idx_messages_sender ON messages (sender_id);
+CREATE INDEX IF NOT EXISTS idx_messages_receiver ON messages (receiver_id);

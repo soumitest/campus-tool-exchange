@@ -38,7 +38,19 @@ export default function ToolDetail() {
     }
   }
 
+  async function handleDelete() {
+    if (!window.confirm(`„${tool.name}" wirklich entfernen?`)) return;
+    try {
+      await api.delete(`/tools/${tool.id}`);
+      navigate('/my-tools');
+    } catch (err) {
+      setMessage(err.response?.data?.message || 'Werkzeug konnte nicht entfernt werden.');
+    }
+  }
+
   if (!tool) return <p className="p-10 text-center text-sm text-gray-400">Lädt…</p>;
+
+  const isOwner = user && tool.owner_id === user.id;
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-8 md:px-10">
@@ -73,6 +85,14 @@ export default function ToolDetail() {
                 <p className="text-xs text-gray-500">Campus {tool.owner_campus}</p>
               </div>
             </div>
+            {!isOwner && user && (
+              <button
+                onClick={() => navigate(`/messages/${tool.id}/${tool.owner_id}`)}
+                className="btn-outline !px-4 !py-2 text-xs"
+              >
+                💬 Nachricht
+              </button>
+            )}
           </div>
 
           <div className="space-y-3 border-t border-gray-100 py-4 text-sm">
@@ -84,13 +104,25 @@ export default function ToolDetail() {
             </div>
           </div>
 
-          <button
-            onClick={handleReserve}
-            disabled={!tool.is_available || sending}
-            className="btn-primary mt-2 w-full"
-          >
-            {sending ? 'Wird gesendet…' : 'Reservierungsanfrage senden'}
-          </button>
+          {isOwner ? (
+            <div className="mt-2 rounded-2xl border border-gray-100 p-4">
+              <p className="mb-3 text-sm text-gray-500">Das ist eines deiner eigenen Werkzeuge.</p>
+              <div className="flex gap-3">
+                <Link to="/my-tools" className="btn-outline flex-1 !py-2 text-xs">Meine Werkzeuge</Link>
+                <button onClick={handleDelete} className="btn-outline flex-1 !py-2 text-xs !text-red-600 hover:!border-red-300">
+                  Entfernen
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              onClick={handleReserve}
+              disabled={!tool.is_available || sending}
+              className="btn-primary mt-2 w-full"
+            >
+              {sending ? 'Wird gesendet…' : 'Reservierungsanfrage senden'}
+            </button>
+          )}
 
           {message && <p className="mt-3 text-sm font-medium text-brand-dark">{message}</p>}
         </div>

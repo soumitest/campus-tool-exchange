@@ -23,7 +23,9 @@ export default function Navbar() {
       {user && (
         <nav className="hidden items-center gap-8 text-sm font-semibold text-gray-600 md:flex">
           <Link to="/" className="hover:text-brand-dark">Startseite</Link>
+          <Link to="/my-tools" className="hover:text-brand-dark">Meine Werkzeuge</Link>
           <Link to="/my-reservations" className="hover:text-brand-dark">Meine Reservierungen</Link>
+          <Link to="/messages" className="hover:text-brand-dark">Nachrichten</Link>
           <Link to="/profile" className="hover:text-brand-dark">Mein Profil</Link>
         </nav>
       )}
@@ -31,6 +33,7 @@ export default function Navbar() {
       <div className="flex items-center gap-3">
         {user ? (
           <>
+            <Link to="/tools/new" className="btn-primary hidden !px-4 !py-2 text-xs sm:inline-flex">+ Werkzeug</Link>
             <span className="hidden text-sm font-semibold text-gray-500 sm:inline">{user.name}</span>
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-light text-xs font-bold text-brand-dark">
               {user.name?.split(' ').map((n) => n[0]).join('').slice(0, 2)}
