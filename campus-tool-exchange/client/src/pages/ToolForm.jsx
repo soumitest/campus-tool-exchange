@@ -130,25 +130,29 @@ export default function ToolForm() {
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="tf-value" className="mb-1 block text-xs font-bold text-gray-600">Werkzeugwert in € (optional)</label>
+            <label htmlFor="tf-value" className="mb-1 block text-xs font-bold text-gray-600">Werkzeugwert in €</label>
             <input id="tf-value" type="number" min={0} max={10000} step={1} inputMode="numeric" className="input-field" value={form.value_eur} onChange={(e) => update('value_eur', e.target.value)} />
           </div>
           <div>
-            <label htmlFor="tf-deposit" className="mb-1 block text-xs font-bold text-gray-600">Kaution in € (optional)</label>
+            <label htmlFor="tf-deposit" className="mb-1 block text-xs font-bold text-gray-600">Kaution in €</label>
             <input id="tf-deposit" type="number" min={0} max={10000} step={1} inputMode="numeric" className="input-field" value={form.deposit_eur} onChange={(e) => update('deposit_eur', e.target.value)} />
           </div>
           <p className="col-span-2 -mt-1 text-[11px] text-gray-400">Die Kaution vereinbart ihr direkt bei der Übergabe. Die App wickelt keine Zahlungen ab.</p>
         </div>
 
         <div>
-          <label htmlFor="tf-photo" className="mb-1 block text-xs font-bold text-gray-600">Foto {editing ? '' : '(optional)'}</label>
+          <label htmlFor="tf-photo" className="mb-1 block text-xs font-bold text-gray-600">Foto</label>
           {showCurrentPhoto && (
             <ToolImage toolId={current.id} category={current.category} hasImage alt={current.name} className="mb-3 h-40 w-full rounded-xl" />
           )}
           {photo && <img src={photo} alt="Vorschau" className="mb-3 h-40 w-full rounded-xl object-cover" />}
-          <input id="tf-photo" type="file" accept="image/*" onChange={handlePhoto} className="block w-full text-sm text-gray-500 file:mr-3 file:rounded-full file:border-0 file:bg-brand-light file:px-4 file:py-2 file:text-xs file:font-bold file:text-brand-dark" />
+          <label className="inline-flex cursor-pointer items-center gap-3">
+            <span className="rounded-full bg-brand-light px-4 py-2 text-xs font-bold text-brand-dark">Datei auswählen</span>
+            <span className="text-sm text-gray-500">{photo ? 'Foto ausgewählt' : 'Keine Datei ausgewählt'}</span>
+            <input id="tf-photo" type="file" accept="image/*" onChange={handlePhoto} className="hidden" />
+          </label>
           {editing && (showCurrentPhoto || photo) && (
-            <button type="button" onClick={() => setPhoto('')} className="mt-2 text-xs font-semibold text-red-600 underline">Foto entfernen</button>
+            <button type="button" onClick={() => setPhoto('')} className="mt-2 block text-xs font-semibold text-red-600 underline">Foto entfernen</button>
           )}
           {editing && photo === '' && <p className="mt-2 text-xs text-gray-500">Das Foto wird beim Speichern entfernt.</p>}
         </div>
